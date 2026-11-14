@@ -1,4 +1,4 @@
-/* 메모 아카이브 — 화면: 세계를 고르고, 메모를 먹이고, 나무가 자라는 것을 본다 */
+/* 월드메이커 킷 — 화면: 세계를 고르고, 메모를 먹이고, 나무가 자라는 것을 본다 */
 (function () {
   'use strict';
   var C = window.MemoCore, Sample = window.MemoSample;
@@ -476,7 +476,7 @@
   }
   function doBackup() {
     var b = C.buildBackup(state.store);
-    download('메모아카이브-백업-' + stampForFile() + '.json', b);
+    download('월드메이커킷-백업-' + stampForFile() + '.json', b);
     toast('세계 ' + b.counts.worlds + '개 · 메모 ' + b.counts.memos + '개를 백업했어요.');
   }
   function doImport(file) {

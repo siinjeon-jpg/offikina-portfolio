@@ -1,5 +1,5 @@
 /*
- * 메모 아카이브 — 데이터 엔진 (UI와 분리된 순수 로직)
+ * 월드메이커 킷 — 데이터 엔진 (UI와 분리된 순수 로직)
  * 구조: 세계(worlds) ⊃ 메모(memos) ⊃ 사실 초안(facts). 분류는 없고, 세계만 나눈다.
  * 브라우저에서는 window.MemoCore, Node에서는 require()로 쓸 수 있다.
  * 원칙: 메모의 원문(original)은 저장된 그대로 보존되며 어떤 함수도 자동으로 바꾸지 않는다.
@@ -407,7 +407,7 @@
   function buildBackup(store) {
     return {
       format: 'memo-archive.backup', version: 2,
-      app: '메모 아카이브', exportedAt: nowISO(), timezone: 'Asia/Seoul',
+      app: '월드메이커 킷', exportedAt: nowISO(), timezone: 'Asia/Seoul',
       counts: { worlds: store.worlds.length, memos: store.memos.length, facts: store.facts.length },
       worlds: clone(store.worlds), memos: clone(store.memos), facts: clone(store.facts)
     };
@@ -453,11 +453,11 @@
   function parseImport(input) {
     var data = input;
     if (isStr(input)) {
-      try { data = JSON.parse(input); } catch (e) { throw new Error('JSON 형식이 아니에요. 메모 아카이브 백업 파일인지 확인해 주세요.'); }
+      try { data = JSON.parse(input); } catch (e) { throw new Error('JSON 형식이 아니에요. 월드메이커 킷 백업 파일인지 확인해 주세요.'); }
     }
     if (!data || typeof data !== 'object') throw new Error('읽을 수 있는 내용이 없어요.');
     if (data.format === 'memo-archive.worldview-facts' || data.format === 'memo-archive.world') throw new Error('이 파일은 세계 내보내기 파일이에요. 백업 파일을 골라 주세요.');
-    if (!Array.isArray(data.memos)) throw new Error('메모 목록(memos)이 없어요. 메모 아카이브 백업 파일이 아닌 것 같아요.');
+    if (!Array.isArray(data.memos)) throw new Error('메모 목록(memos)이 없어요. 월드메이커 킷 백업 파일이 아닌 것 같아요.');
     var worlds = [], wids = {}, dropped = 0, migrated = 0;
     (Array.isArray(data.worlds) ? data.worlds : []).forEach(function (w) { var s2 = sanitizeWorld(w); if (s2 && !wids[s2.id]) { wids[s2.id] = 1; worlds.push(s2); } });
     var memos = [], ids = {}, home = null, sampleHome = null;
@@ -507,10 +507,10 @@
     return {
       format: 'memo-archive.world',
       version: 1,
-      source: '메모 아카이브',
+      source: '월드메이커 킷',
       exportedAt: nowISO(),
       timezone: 'Asia/Seoul',
-      description: '메모 아카이브의 한 세계에 먹인 메모와, 그 메모에서 뽑힌 사실을 담은 교환용 파일입니다. Character DNA의 내부 형식이 아니며, 받는 쪽에서 이 필드를 보고 옮기면 됩니다.' + (opts.includeSample ? ' (샘플 포함)' : ' (샘플 제외)'),
+      description: '월드메이커 킷의 한 세계에 먹인 메모와, 그 메모에서 뽑힌 사실을 담은 교환용 파일입니다. Character DNA의 내부 형식이 아니며, 받는 쪽에서 이 필드를 보고 옮기면 됩니다.' + (opts.includeSample ? ' (샘플 포함)' : ' (샘플 제외)'),
       fields: {
         'world': '세계 id·이름·만든 시각',
         'memos[].id': '메모 고유 id',
