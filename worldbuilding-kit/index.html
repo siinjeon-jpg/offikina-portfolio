@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메모 아카이브</title>
+<meta name="color-scheme" content="dark">
+<!-- 글꼴은 있으면 쓰고, 오프라인이면 시스템 글꼴로 자연스럽게 대체된다 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" crossorigin="anonymous" onerror="this.remove()">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Ccircle cx='16' cy='10' r='5' fill='none' stroke='%23e2bf7f' stroke-width='1.4'/%3E%3Cpath d='M16 29V15M16 20l-5-4M16 18l5-4' stroke='%23e2bf7f' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#feed-body">메모 먹이기로 건너뛰기</a>
+<div class="app" id="app" data-view="map">
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="12.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".9"/><path d="M20 37V19M20 27.5c-3.5-1.6-6.5-4.4-8.5-8M20 24.5c3-1.4 5.6-3.8 7.4-7M14.2 23.4l-4.2.4M25.6 20.6l4.3-.9" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <div>
+        <h1>메모 아카이브</h1>
+        <p>메모를 먹고 자라는 세계</p>
+      </div>
+    </div>
+    <div class="view-toggle" role="group" aria-label="보기 방식">
+      <button type="button" data-view-btn="map" aria-pressed="true"><span class="ic" data-icon="branch"></span>나무</button>
+      <button type="button" data-view-btn="list" aria-pressed="false"><span class="ic" data-icon="list"></span>메모 목록</button>
+    </div>
+    <label class="search" for="search">
+      <span class="ic" data-icon="search"></span>
+      <input id="search" type="search" placeholder="이 세계의 메모에서 찾기" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+    <div class="top-actions">
+      <button type="button" class="btn quiet" id="btn-export"><span class="ic" data-icon="export"></span>세계 내보내기</button>
+    </div>
+  </header>
+
+  <aside class="sidebar" aria-label="세계">
+    <nav class="world-nav" aria-label="세계 고르기">
+      <div class="side-title">세계</div>
+      <ul id="world-list"></ul>
+      <button type="button" class="btn quiet block new-world" id="btn-new-world"><span class="ic" data-icon="plus"></span>새 세계 만들기</button>
+    </nav>
+    <section class="side-card growth-card" id="growth-card" aria-label="자란 정도"></section>
+    <section class="side-card" id="sample-card" hidden></section>
+    <div class="side-foot">
+      <div class="save-state" id="save-state" aria-live="polite"></div>
+      <div class="foot-actions">
+        <button type="button" class="btn quiet" id="btn-backup"><span class="ic" data-icon="download"></span>백업 저장</button>
+        <button type="button" class="btn quiet" id="btn-import"><span class="ic" data-icon="upload"></span>백업 불러오기</button>
+      </div>
+      <input type="file" id="file-import" accept="application/json,.json" hidden>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <section class="map-pane" id="map-pane" aria-label="세계 나무">
+      <canvas id="map-canvas" tabindex="0" aria-label="먹인 메모로 자라는 나무입니다. 같은 메모는 메모 목록 보기에서 키보드로 읽고 고칠 수 있어요."></canvas>
+      <div class="map-scope" id="map-scope"></div>
+      <div class="map-legend" aria-hidden="true">
+        <span><i class="lg memo"></i>메모</span>
+        <span><i class="lg draft"></i>메모에서 돋은 사실</span>
+        <span class="hint">끌어서 이동 · 휠로 확대 · 두 번 눌러 맞춤</span>
+      </div>
+      <div class="map-controls">
+        <label>입자
+          <select id="map-quality">
+            <option value="auto">자동</option>
+            <option value="low">적게</option>
+            <option value="mid">보통</option>
+            <option value="high">많이</option>
+          </select>
+        </label>
+        <button type="button" class="chip-btn" id="map-flow" aria-pressed="true">흐름</button>
+        <button type="button" class="chip-btn" id="map-fit">맞춤</button>
+      </div>
+      <div class="map-empty" id="map-empty" hidden></div>
+      <div class="map-tip" id="map-tip" role="tooltip" hidden></div>
+      <div class="feed-slot" id="feed-slot-map"></div>
+    </section>
+
+    <section class="list-pane" id="list-pane" aria-label="메모 목록" hidden>
+      <div class="list-head">
+        <div>
+          <div class="eyebrow" id="list-eyebrow">메모 목록</div>
+          <h2 id="list-title">세계</h2>
+        </div>
+      </div>
+      <div class="feed-slot" id="feed-slot-list"></div>
+      <div class="list-body" id="list-body"></div>
+    </section>
+
+    <section class="detail" id="detail" aria-label="메모 읽기와 고치기"></section>
+  </main>
+
+  <form class="feed" id="feed" autocomplete="off" aria-label="메모 먹이기">
+    <input class="feed-title" id="feed-title" placeholder="제목 (없어도 돼요)" aria-label="제목">
+    <div class="feed-row">
+      <textarea class="feed-body" id="feed-body" rows="1" placeholder="떠오른 메모를 이 세계에 먹여 주세요" aria-label="메모 내용" aria-required="true"></textarea>
+      <button type="submit" class="btn primary feed-go" id="feed-go"><span class="ic" data-icon="sprout"></span>먹이기</button>
+    </div>
+    <div class="feed-hint"><span id="feed-world"></span><span>원문은 적은 그대로 남아요 · Ctrl + Enter</span></div>
+  </form>
+</div>
+
+<dialog class="modal" id="modal"><div class="modal-inner" id="modal-inner"></div></dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/core.js"></script>
+<script src="js/sample.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
