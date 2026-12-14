@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>하루를 닫는 것도 연습이 필요해서 · 루보네리</title>
+  <meta name="description" content="퇴근 후에도 마음의 스위치를 끄지 못하는 당신을 위한 열 가지 저녁 의식. 모션 웹북 바로 읽기 및 소장용 A5 PDF 제공.">
+  <meta property="og:title" content="하루를 닫는 것도 연습이 필요해서">
+  <meta property="og:description" content="퇴근 후에도 마음의 스위치를 끄지 못하는 당신을 위한 열 가지 저녁 의식">
+  <meta property="og:image" content="https://siinjeon-jpg.github.io/offikina-portfolio/books/closing-day/thumb.jpg">
+  <style>
+    @font-face {
+      font-family: "Gowun Batang";
+      src: url("../books/closing-day/assets/gowun-batang.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --paper: #F6F2E9;
+      --desk: #ECE6D9;
+      --ink: #494039;
+      --ink-soft: #6B6159;
+      --sage: #A8B39D;
+      --sage-deep: #7B8870;
+      --serif: "Gowun Batang", "Noto Serif KR", "AppleMyungjo", "Batang", serif;
+      --sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--desk);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: clamp(28px, 5vw, 64px) 20px 88px;
+    }
+    .sheet {
+      background: var(--paper);
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(73, 64, 57, .06), 0 24px 60px -24px rgba(73, 64, 57, .22);
+      padding: clamp(28px, 5vw, 64px);
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: .16em;
+      color: var(--ink-soft);
+      margin-bottom: 28px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(220px, 310px) 1fr;
+      gap: clamp(28px, 5vw, 56px);
+      align-items: center;
+    }
+    .cover-wrap {
+      display: block;
+      text-decoration: none;
+    }
+    .cover {
+      display: block;
+      width: 100%;
+      aspect-ratio: 148 / 210;
+      object-fit: cover;
+      border-radius: 3px;
+      box-shadow: 0 2px 6px rgba(73, 64, 57, .12), 0 22px 44px -18px rgba(73, 64, 57, .35);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+    .cover-wrap:hover .cover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 10px rgba(73, 64, 57, .14), 0 28px 52px -18px rgba(73, 64, 57, .4);
+    }
+    .title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(26px, 3.8vw, 36px);
+      line-height: 1.3;
+      letter-spacing: -.01em;
+    }
+    .sub {
+      margin-top: 14px;
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+    .quote {
+      margin-top: 22px;
+      padding-left: 14px;
+      border-left: 2px solid var(--sage);
+      font-family: var(--serif);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .meta {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+    .actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+      border: 1px solid var(--ink);
+    }
+    .btn-primary:hover { background: #37302B; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--sage);
+    }
+    .btn-secondary:hover { background: rgba(168, 179, 157, .18); }
+    .sub-link {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+    .sub-link a {
+      color: var(--ink);
+      text-underline-offset: 4px;
+      text-decoration-color: var(--sage);
+    }
+    .sub-link a:hover { text-decoration-color: var(--ink); }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid rgba(168, 179, 157, .55);
+      margin: clamp(36px, 5vw, 56px) 0;
+    }
+    .sec-head {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 20px;
+      margin-bottom: 18px;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .feat {
+      padding: 16px 18px;
+      border: 1px solid rgba(168, 179, 157, .45);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, .3);
+    }
+    .feat strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .feat p {
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+    .spread {
+      display: block;
+      width: 100%;
+      border-radius: 4px;
+      box-shadow: 0 12px 32px -18px rgba(73, 64, 57, .28);
+    }
+    .toc {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0 36px;
+    }
+    .toc li {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(168, 179, 157, .4);
+      font-size: 14px;
+    }
+    .toc span {
+      flex: 0 0 auto;
+      font-size: 12px;
+      color: var(--ink-soft);
+      min-width: 72px;
+    }
+    .footer {
+      margin-top: 40px;
+      font-size: 12px;
+      color: var(--ink-soft);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; }
+      .cover-wrap { max-width: 240px; margin: 0 auto; }
+      .features { grid-template-columns: 1fr; }
+      .toc { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <article class="sheet">
+      <p class="eyebrow">OFFIKINA · 모션 전자책</p>
+
+      <section class="hero">
+        <a class="cover-wrap" href="../books/closing-day/index.html" aria-label="웹에서 바로 읽기">
+          <img class="cover" src="../books/closing-day/cover.jpg" alt="하루를 닫는 것도 연습이 필요해서 표지">
+        </a>
+        <div>
+          <h1 class="title">하루를 닫는 것도<br>연습이 필요해서</h1>
+          <p class="sub">퇴근 후에도 마음의 스위치를 끄지 못하는 당신을 위한 열 가지 저녁 의식</p>
+          <p class="quote">잘 끝내야 할 오늘이 아니라,<br>그만 내려놓아도 되는 오늘입니다.</p>
+          <div class="meta">
+            <span>지은이 루보네리</span>
+            <span>A5 · 26쪽 · 수채 삽화 22장</span>
+            <span>모션 웹북 &amp; PDF</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="../books/closing-day/index.html">웹에서 바로 읽기</a>
+            <a class="btn btn-secondary" href="../books/closing-day/closing-day.pdf" download="하루를-닫는-것도-연습이-필요해서.pdf">소장용 PDF 받기 (6.2MB)</a>
+          </div>
+          <p class="sub-link">
+            먼저 가볍게 둘러보고 싶다면 · <a href="../books/closing-day/sample.html">6쪽 맛보기 열기</a>
+          </p>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <section aria-labelledby="preview-title">
+        <h2 class="sec-head" id="preview-title">웹북으로 읽으면 더 좋은 이유</h2>
+        <div class="features">
+          <div class="feat">
+            <strong>살아있는 수채 모션 · 감성 BGM</strong>
+            <p>코튼 종이 결 위에서 햇살·김·바람·별빛이 숨 쉬고, 실제 양장본 넘김 소리와 저녁 피아노 BGM(♪)을 켤 수 있습니다.</p>
+          </div>
+          <div class="feat">
+            <strong>밤 읽기 · 두 쪽 펼침</strong>
+            <p>하단 '보기' 메뉴에서 밤 읽기 테마, 글자 크기, 데스크톱 양면 보기를 고를 수 있습니다.</p>
+          </div>
+          <div class="feat">
+            <strong>직접 적는 닫기 메모</strong>
+            <p>24쪽 메모 칸과 25쪽 점검표에 오늘의 마음을 기록하면 브라우저에 자동 저장되고 카드로도 남길 수 있습니다.</p>
+          </div>
+        </div>
+        <img class="spread" src="../books/closing-day/spread-preview.jpg" alt="본문 두 쪽 펼침 미리보기">
+      </section>
+
+      <hr class="divider">
+
+      <section aria-labelledby="toc-title">
+        <h2 class="sec-head" id="toc-title">열 가지 저녁 차례</h2>
+        <ol class="toc">
+          <li><span>첫 번째 저녁</span>문턱에서 낮을 내려놓기</li>
+          <li><span>두 번째 저녁</span>집의 빛을 한 단계 낮추기</li>
+          <li><span>세 번째 저녁</span>손에서 화면을 잠시 멀리하기</li>
+          <li><span>네 번째 저녁</span>따뜻한 온기로 손끝을 녹이기</li>
+          <li><span>다섯 번째 저녁</span>열린 창으로 공기를 바꾸기</li>
+          <li><span>여섯 번째 저녁</span>물을 따라 긴장을 흘려보내기</li>
+          <li><span>일곱 번째 저녁</span>머릿속 메모를 종이로 옮기기</li>
+          <li><span>여덟 번째 저녁</span>눈앞의 한 뼘만 정돈하기</li>
+          <li><span>아홉 번째 저녁</span>소리 없는 여백에 머물기</li>
+          <li><span>열 번째 저녁</span>아쉬움을 안은 채 하루를 덮기</li>
+        </ol>
+      </section>
+
+      <footer class="footer">
+        <span>© 2026 루보네리 · Offikina</span>
+        <span>모션 웹북(인터넷 없이 열람 가능) · A5 PDF</span>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
